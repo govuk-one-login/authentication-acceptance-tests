@@ -99,3 +99,23 @@ Feature: Self serve account deletion.
       | Mfa Type | Link Text                                     | Page                                                            |
       | App      | I do not have access to the authenticator app | Enter the 6 digit security code shown in your authenticator app |
       | SMS      | Problems with the code?                       | Check your phone                                                |
+
+
+    Scenario Outline: Mfa user with no identity available and reset password intervention is taken to the cannot change security codes no identity delete page
+      Given a user with "<Mfa Type>" MFA exists
+      When the user comes from the stub relying party with default options and is taken to the "Create your GOV.UK One Login or sign in" page
+      And the user selects sign in
+      And the user enters their email address
+      And the user enters their password
+      And the user selects "<Link Text>" link
+      And the user selects "check if you can change how you get security codes" link
+      Then the user is taken to the IPV stub page
+      When "No identity available" radio option selected
+      And the user has a password reset intervention
+      When the user clicks the continue button
+      Then the user is taken to the "You cannot change how you get security codes" page
+      And the URL is present with suffix "cannot-change-security-codes-no-identity-delete"
+      Examples:
+        | Mfa Type | Link Text                                     |
+        | App      | I do not have access to the authenticator app |
+        | SMS      | Problems with the code?                       |
