@@ -144,16 +144,12 @@ public class ApiInteractionsService {
             runningSpecificApiPath = apiPath;
 
         } else {
-            // Non-local environment - use VPCE approach
-            requestSpec =
-                    buildBaseRequestSpecification(
-                                    TEST_CONFIG_SERVICE.get("AUTH_INTERNAL_VPCE_URL"),
-                                    token,
-                                    requestBody)
-                            .header(
-                                    "Host",
-                                    world.getMethodManagementApiId()
-                                            + ".execute-api.eu-west-2.amazonaws.com");
+            // Non-local environment - use API ID as base URL (private DNS resolves via VPCE)
+            var baseUrl =
+                    "https://"
+                            + TEST_CONFIG_SERVICE.get("AUTH_AM_API_ID")
+                            + ".execute-api.eu-west-2.amazonaws.com";
+            requestSpec = buildBaseRequestSpecification(baseUrl, token, requestBody);
 
             runningSpecificApiPath = "/" + Environment.getOrThrow("ENVIRONMENT") + apiPath;
         }
