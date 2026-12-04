@@ -72,7 +72,6 @@ Feature: Login Journey
     And the user dismisses the passkey registration page if present
     Then the user is returned to the service
 
-  @PasskeyUsageEnabled
   Scenario: Existing user with a passkey tries to create an account with the same email address
     Given a user exists with a passkey
     When the user comes from the stub relying party with default options and is taken to the "Create your GOV.UK One Login or sign in" page

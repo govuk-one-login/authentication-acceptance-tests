@@ -1,4 +1,4 @@
-@UI @PasskeysEnabled
+@UI
 Feature: Passkeys
 
 # Skip passkey create
@@ -152,7 +152,6 @@ Feature: Passkeys
     When the user agrees to the updated terms and conditions
     Then the user is taken to the "You need to reset your password" page
 
-  @PasskeyUsageEnabled
   Scenario: Existing user with a passkey sign in
     Given a user exists with a passkey
     When the user comes from the stub relying party with default options and is taken to the "Create your GOV.UK One Login or sign in" page
@@ -163,7 +162,6 @@ Feature: Passkeys
     When the user clicks the continue button
     Then the user is returned to the service
 
-  @PasskeyUsageEnabled
   Scenario: User is routed to error page when passkey authentication fails
     Given a user exists with a passkey
     And the user will fail verification
@@ -175,7 +173,6 @@ Feature: Passkeys
     When the user clicks the continue button
     Then the user is taken to the "We could not sign you in" page
 
-  @PasskeyUsageEnabled
   Scenario: Successful passkey retry signs the user in
     Given a user exists with a passkey
     And the user will fail verification
@@ -191,7 +188,6 @@ Feature: Passkeys
     When the user selects radio button "Try signing in with your passkey again"
     Then the user is returned to the service
 
-  @PasskeyUsageEnabled
   Scenario: Existing user with a passkey is routed to Enter Password if JavaScript is disabled
     Given a user exists with a passkey
     And JavaScript is disabled
@@ -201,7 +197,6 @@ Feature: Passkeys
     When the user enters their email address
     Then the user is taken to the "Enter your password" page
 
-  @PasskeyUsageEnabled
   Scenario: User can retry passkey sign in multiple times
     Given a user exists with a passkey
     And the user will fail verification
@@ -220,7 +215,6 @@ Feature: Passkeys
     When the user selects radio button "Try signing in with your passkey again"
     Then the user is returned to the service
 
-  @PasskeyUsageEnabled
   Scenario: User can choose to sign in with password if passkey sign in fails
     Given a user exists with a passkey
     And the user will fail verification
