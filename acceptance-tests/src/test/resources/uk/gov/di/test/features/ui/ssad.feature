@@ -77,6 +77,34 @@ Feature: Self serve account deletion.
       | SMS      | Problems with the code?                       | Back         | Check your phone                                                | enter-code                   |
       | SMS      | Problems with the code?                       | Abort        | Check your phone                                                | enter-code                   |
 
+  @EnvironmentWithAMCStubDeployed
+  Scenario Outline: Mfa User with no identity available whose account has an intervention when AMC checks is taken to the intervention page
+    Given a user with "<Mfa Type>" MFA exists
+    When the user comes from the stub relying party with default options and is taken to the "Create your GOV.UK One Login or sign in" page
+    And the user selects sign in
+    And the user enters their email address
+    And the user enters their password
+    And the user selects "<Link Text>" link
+    And the user selects "check if you can change how you get security codes" link
+    Then the user is taken to the IPV stub page
+    When "No identity available" radio option selected
+    And the user clicks the continue button
+    Then the URL is present with suffix "cannot-change-security-codes-no-identity"
+    When "You cannot use your current method anymore" radio option selected
+    And the user clicks the continue button
+    Then the user is taken to the AMC stub page account delete page
+    When "Account Interventions Failure" radio option selected
+    And the "<Intervention>" checkbox is selected
+    And the user clicks the continue button
+    Then the user is taken to the "<Page>" page
+    And the URL is present with suffix "<Suffix>"
+    Examples:
+      | Mfa Type | Link Text                                     | Intervention | Page                                              | Suffix                |
+      | App      | I do not have access to the authenticator app | Suspended    | Sorry, there is a problem                         | unavailable-temporary |
+      | App      | I do not have access to the authenticator app | Blocked      | Your GOV.UK One Login has been permanently locked | unavailable-permanent |
+      | SMS      | Problems with the code?                       | Suspended    | Sorry, there is a problem                         | unavailable-temporary |
+      | SMS      | Problems with the code?                       | Blocked      | Your GOV.UK One Login has been permanently locked | unavailable-permanent |
+
   Scenario Outline: Mfa User with no identity available who wants to try their current method again is returned to the service
     Given a user with "<Mfa Type>" MFA exists
     When the user comes from the stub relying party with default options and is taken to the "Create your GOV.UK One Login or sign in" page
