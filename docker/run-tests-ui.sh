@@ -7,7 +7,7 @@ export ENVIRONMENT=${TEST_ENVIRONMENT:-local}
 export NEW_AM_ENV=true
 
 check_guard_conditions() {
-  allowed_environments=("dev" "build" "staging")
+  allowed_environments=("dev" "authdev1" "authdev2" "build" "staging")
   if [[ ! " ${allowed_environments[*]} " =~ ${ENVIRONMENT} ]]; then
     echo "Unconfigured environment: $ENVIRONMENT"
     exit 1
@@ -88,8 +88,8 @@ setup_to_run_api_tests() {
 assume_role_to_access_dynamodb_in_api_account() {
   local cross_account_role_arn
   case $ENVIRONMENT in
-    dev)
-      cross_account_role_arn="arn:aws:iam::653994557586:role/CrossAccountRole-new-dev"
+    dev | authdev1 | authdev2)
+      cross_account_role_arn="arn:aws:iam::653994557586:role/CrossAccountRole-new-${ENVIRONMENT}"
       ;;
     build)
       cross_account_role_arn="arn:aws:iam::761723964695:role/CrossAccountRole-new-build"
