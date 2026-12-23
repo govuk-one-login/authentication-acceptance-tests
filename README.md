@@ -101,18 +101,24 @@ of these tags. Please update this document if updating tags.
 
 **UI Tests**
 - ./rundocker.sh dev-ui
+- ./rundocker.sh authdev1-ui
+- ./rundocker.sh authdev2-ui
 - ./rundocker.sh build-ui
 - ./rundocker.sh staging-ui
 
 **API Tests**
+
+As the account management API is private and in a VPC, a bastion host is used as a proxy to allow access. The proxy session is set up by calling the `api-proxy.sh` script in the authentication-api project. Because of this, **the authentication-api repository must be cloned in the parent directory.** `api-proxy.sh` is called when running `rundocker.sh dev-api`, but the user must first be signed into the `di-auth-development` account (via AWS SSO) with AWS access environment variables set.
+
 - ./rundocker.sh dev-api
-  - As the account management API is private and in a VPC, a bastion host is used as a proxy to allow access.
-  - The proxy session is set up by calling the `api-proxy.sh` script in the authentication-api project.
-    Because of this, **the authentication-api repository must be cloned in the parent directory.**
-  - `api-proxy.sh` is called when running `rundocker.sh dev-api`, but the user must first be signed into the `di-auth-development`
-    account (via AWS SSO) with AWS access environment variables set.
+- ./rundocker.sh authdev1-api
+- ./rundocker.sh authdev2-api
 - ./rundocker.sh build-api
 - ./rundocker.sh staging-api
+
+**Account management API scenarios**
+
+The account management API is private (The API is only reachable through an execute-api VPC endpoint), so it cannot be reached from a local machine. Scenarios tagged `@AccountManagementAPI` (for example `mfa-reset-migrated.feature` and `mfa-reset-migrated.feature`) will fail when running the acceptance tests locally. Modify the `env-override-api.env` file to skip `@AccountManagementAPI` tests when running locally.
 
 **The Docker scripts retrieve variables from SSM and export them as environment variables. See:**
 - docker/run-tests-api.sh
